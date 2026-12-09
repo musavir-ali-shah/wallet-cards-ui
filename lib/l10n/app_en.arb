@@ -1,0 +1,74 @@
+{
+  "@@locale": "en",
+  "appTitle": "Wallet & Cards",
+  "greeting": "Hi, {name}",
+  "@greeting": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "notifications": "Notifications",
+  "openSettings": "Open settings",
+  "checkBalance": "Check balance",
+  "hideBalance": "Hide balance",
+  "availableBalance": "Available balance",
+  "actionSend": "Send",
+  "actionRequest": "Request",
+  "actionPayment": "Payment",
+  "actionMore": "More",
+  "demoActionMessage": "{action} is not part of this demo.",
+  "@demoActionMessage": {
+    "placeholders": { "action": { "type": "String" } }
+  },
+  "quickSend": "Quick send",
+  "addContact": "Add",
+  "recentTransactions": "Recent transactions",
+  "seeAll": "See all",
+  "noTransactionsTitle": "No transactions yet",
+  "noTransactionsMessage": "Payments and transfers you make will show up here.",
+  "transferTo": "Transfer to {name}",
+  "@transferTo": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "receivedFrom": "Received from {name}",
+  "@receivedFrom": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "topUpFrom": "Top up from {name}",
+  "@topUpFrom": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "categoryTransfer": "Transfer",
+  "categoryFood": "Food",
+  "categoryTransport": "Transport",
+  "categoryShopping": "Shopping",
+  "categoryBills": "Bills",
+  "categoryEntertainment": "Entertainment",
+  "categoryIncome": "Income",
+  "cardNumber": "Card number",
+  "cardholderName": "Cardholder name",
+  "cardExpiry": "Exp",
+  "showCardNumber": "Show card number",
+  "hideCardNumber": "Hide card number",
+  "navHome": "Home",
+  "navCards": "Cards",
+  "navSend": "Send money",
+  "navStatistics": "Statistics",
+  "navExchange": "Exchange",
+  "settingsTitle": "Settings",
+  "appearance": "Appearance",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "language": "Language",
+  "languageEnglish": "English",
+  "languageArabic": "العربية",
+  "errorTitle": "Something went wrong",
+  "errorMessage": "We couldn't load this section. Check your connection and try again.",
+  "retry": "Try again",
+  "upcomingTitle": "{screen} is on the way",
+  "@upcomingTitle": {
+    "placeholders": { "screen": { "type": "String" } }
+  },
+  "upcomingMessage": "This screen is built in the next step.",
+  "back": "Back",
+  "loading": "Loading"
+}

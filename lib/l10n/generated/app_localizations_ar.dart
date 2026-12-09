@@ -181,4 +181,107 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get loading => 'جارٍ التحميل';
+
+  @override
+  String get myCardsTitle => 'بطاقاتي';
+
+  @override
+  String cardCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count بطاقة',
+      many: '$count بطاقة',
+      few: '$count بطاقات',
+      two: 'بطاقتان',
+      one: 'بطاقة واحدة',
+      zero: 'لا توجد بطاقات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get manageCards => 'إدارة البطاقات';
+
+  @override
+  String get addNewCard => 'إضافة بطاقة';
+
+  @override
+  String showCardFromBank(String bank) {
+    return 'عرض بطاقة $bank';
+  }
+
+  @override
+  String get flipCardToBack => 'عرض ظهر البطاقة ورمز CVV';
+
+  @override
+  String get flipCardToFront => 'عرض وجه البطاقة';
+
+  @override
+  String get cardCvv => 'CVV';
+
+  @override
+  String cardPosition(int index, int total) {
+    return 'البطاقة $index من $total';
+  }
+
+  @override
+  String get deckHint => 'انقر للقلب، واسحب للتبديل';
+
+  @override
+  String get cardFrozen => 'مجمّدة';
+
+  @override
+  String get cardActive => 'نشطة';
+
+  @override
+  String get monthlyLimit => 'الحد الشهري';
+
+  @override
+  String limitOf(String amount) {
+    return 'من $amount';
+  }
+
+  @override
+  String limitUsedPercent(int percent) {
+    return '$percent٪ مستخدم';
+  }
+
+  @override
+  String limitLeft(String amount) {
+    return 'متبقٍ $amount';
+  }
+
+  @override
+  String get limitAlmostReached => 'اقتربت من الحد الشهري لهذه البطاقة.';
+
+  @override
+  String get cardControls => 'التحكم بالبطاقة';
+
+  @override
+  String get freezeCard => 'تجميد البطاقة';
+
+  @override
+  String get freezeCardHint => 'إيقاف جميع المدفوعات حتى تلغي التجميد';
+
+  @override
+  String get onlinePayments => 'المدفوعات عبر الإنترنت';
+
+  @override
+  String get onlinePaymentsHint => 'المواقع والشراء داخل التطبيقات';
+
+  @override
+  String get contactlessPayments => 'الدفع اللاتلامسي';
+
+  @override
+  String get contactlessHint => 'قرّب البطاقة للدفع في المتاجر';
+
+  @override
+  String get controlsSaveFailed => 'تعذّر تحديث البطاقة. حاول مرة أخرى.';
+
+  @override
+  String get noCardsTitle => 'لا توجد بطاقات بعد';
+
+  @override
+  String get noCardsMessage => 'أضف بطاقة خصم أو ائتمان لتبدأ الدفع.';
 }

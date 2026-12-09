@@ -13,11 +13,17 @@ class PaymentCardView extends StatefulWidget {
 
   static const aspectRatio = 1.586;
 
+  /// Corner radius at a given card width, so other widgets (deck shading,
+  /// skeletons) can match the card's corners exactly.
+  static double radiusFor(double width) => 22 * _scaleFor(width);
+
   final PaymentCard card;
 
   @override
   State<PaymentCardView> createState() => _PaymentCardViewState();
 }
+
+double _scaleFor(double width) => (width / 340).clamp(0.7, 1.4);
 
 class _PaymentCardViewState extends State<PaymentCardView> {
   // Only this card cares whether its number is visible, so plain local state
@@ -26,23 +32,179 @@ class _PaymentCardViewState extends State<PaymentCardView> {
 
   @override
   Widget build(BuildContext context) {
+    final frozen = widget.card.controls.frozen;
     return AspectRatio(
       aspectRatio: PaymentCardView.aspectRatio,
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final scale = (constraints.maxWidth / 340).clamp(0.7, 1.4);
+          final scale = _scaleFor(constraints.maxWidth);
           return _CardSurface(
             skin: widget.card.skin,
             scale: scale,
-            child: _CardFace(
-              card: widget.card,
-              scale: scale,
-              numberVisible: _numberVisible,
-              onToggleNumber: () =>
-                  setState(() => _numberVisible = !_numberVisible),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                _CardFace(
+                  card: widget.card,
+                  scale: scale,
+                  numberVisible: _numberVisible,
+                  onToggleNumber: () =>
+                      setState(() => _numberVisible = !_numberVisible),
+                ),
+                IgnorePointer(
+                  // Fades in and out, and is not built at all for cards
+                  // that aren't frozen.
+                  child: AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 250),
+                    child: frozen
+                        ? _FrozenOverlay(scale: scale)
+                        : const SizedBox.shrink(),
+                  ),
+                ),
+              ],
             ),
           );
         },
+      ),
+    );
+  }
+}
+
+/// Back face: magnetic stripe, signature strip with the CVV, and the bank.
+class PaymentCardBackView extends StatelessWidget {
+  const PaymentCardBackView({required this.card, super.key});
+
+  final PaymentCard card;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return AspectRatio(
+      aspectRatio: PaymentCardView.aspectRatio,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final scale = _scaleFor(constraints.maxWidth);
+          final styles = context.textStyles;
+          return _CardSurface(
+            skin: card.skin,
+            scale: scale,
+            child: Directionality(
+              textDirection: TextDirection.ltr,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SizedBox(height: 22 * scale),
+                  Container(height: 40 * scale, color: const Color(0xFF050505)),
+                  SizedBox(height: 18 * scale),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 20 * scale),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Container(
+                            height: 34 * scale,
+                            decoration: BoxDecoration(
+                              color: _cardInk.withValues(alpha: 0.85),
+                              borderRadius: BorderRadius.circular(4 * scale),
+                            ),
+                          ),
+                        ),
+                        SizedBox(width: 10 * scale),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              l10n.cardCvv,
+                              style: styles.labelSmall?.copyWith(
+                                color: _cardLabel,
+                                fontSize: 11 * scale,
+                              ),
+                            ),
+                            Text(
+                              card.cvv,
+                              style: AppTypography.tabular(
+                                styles.titleMedium!.copyWith(
+                                  color: _cardInk,
+                                  fontSize: 18 * scale,
+                                  letterSpacing: 2,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Spacer(),
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(
+                      20 * scale,
+                      0,
+                      20 * scale,
+                      18 * scale,
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            card.bankName,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: styles.titleSmall?.copyWith(
+                              color: _cardInk,
+                              fontSize: 14 * scale,
+                            ),
+                          ),
+                        ),
+                        _NetworkMark(network: card.network, scale: scale),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _FrozenOverlay extends StatelessWidget {
+  const _FrozenOverlay({required this.scale});
+
+  final double scale;
+
+  @override
+  Widget build(BuildContext context) {
+    return ColoredBox(
+      color: const Color(0xFF0A0A0A).withValues(alpha: 0.6),
+      child: Center(
+        child: Container(
+          padding: EdgeInsets.symmetric(
+            horizontal: 14 * scale,
+            vertical: 8 * scale,
+          ),
+          decoration: BoxDecoration(
+            color: const Color(0xFF1C1C1C),
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(color: _cardInk.withValues(alpha: 0.15)),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(LucideIcons.snowflake, color: _cardInk, size: 16 * scale),
+              SizedBox(width: 6 * scale),
+              Text(
+                AppLocalizations.of(context).cardFrozen,
+                style: context.textStyles.labelMedium?.copyWith(
+                  color: _cardInk,
+                  fontSize: 13 * scale,
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

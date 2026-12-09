@@ -1,4 +1,5 @@
 import 'package:wallet_cards_ui/core/money/money.dart';
+import 'package:wallet_cards_ui/features/wallet/domain/card_controls.dart';
 import 'package:wallet_cards_ui/features/wallet/domain/contact.dart';
 import 'package:wallet_cards_ui/features/wallet/domain/payment_card.dart';
 import 'package:wallet_cards_ui/features/wallet/domain/user_profile.dart';
@@ -18,7 +19,7 @@ class MockWalletRepository implements WalletRepository {
 
   static const _profile = UserProfile(fullName: 'Zara Ahmed');
 
-  static final _cards = <PaymentCard>[
+  static final _seedCards = <PaymentCard>[
     PaymentCard(
       id: 'card-pkr',
       bankName: 'Meezan Bank',
@@ -29,6 +30,8 @@ class MockWalletRepository implements WalletRepository {
       cvv: '482',
       balance: Money.major(248560.40, Currency.pkr),
       skin: CardSkin.olive,
+      monthlyLimit: Money.major(300000, Currency.pkr),
+      spentThisMonth: Money.major(112400, Currency.pkr),
     ),
     PaymentCard(
       id: 'card-aed',
@@ -40,6 +43,8 @@ class MockWalletRepository implements WalletRepository {
       cvv: '915',
       balance: Money.major(12840.75, Currency.aed),
       skin: CardSkin.teal,
+      monthlyLimit: Money.major(20000, Currency.aed),
+      spentThisMonth: Money.major(6215.40, Currency.aed),
     ),
     PaymentCard(
       id: 'card-usd',
@@ -51,8 +56,15 @@ class MockWalletRepository implements WalletRepository {
       cvv: '207',
       balance: Money.major(3420.18, Currency.usd),
       skin: CardSkin.graphite,
+      monthlyLimit: Money.major(5000, Currency.usd),
+      spentThisMonth: Money.major(4310.75, Currency.usd),
+      controls: const CardControls(contactless: false),
     ),
   ];
+
+  /// A copy per instance, so control changes last for one app run (or one
+  /// test) and never leak into the next.
+  late final List<PaymentCard> _cards = [..._seedCards];
 
   static const _contacts = <Contact>[
     Contact(
@@ -169,6 +181,21 @@ class MockWalletRepository implements WalletRepository {
   Future<List<PaymentCard>> fetchCards() async {
     await Future<void>.delayed(latency);
     return List.unmodifiable(_cards);
+  }
+
+  @override
+  Future<PaymentCard> updateCardControls(
+    String cardId,
+    CardControls controls,
+  ) async {
+    await Future<void>.delayed(latency);
+    final index = _cards.indexWhere((card) => card.id == cardId);
+    if (index == -1) {
+      throw ArgumentError.value(cardId, 'cardId', 'No card with this id');
+    }
+    final updated = _cards[index].copyWith(controls: controls);
+    _cards[index] = updated;
+    return updated;
   }
 
   @override

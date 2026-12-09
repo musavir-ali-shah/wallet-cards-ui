@@ -415,6 +415,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Loading'**
   String get loading;
+
+  /// No description provided for @myCardsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My cards'**
+  String get myCardsTitle;
+
+  /// No description provided for @cardCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No cards} =1{1 card} other{{count} cards}}'**
+  String cardCount(int count);
+
+  /// No description provided for @manageCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage cards'**
+  String get manageCards;
+
+  /// No description provided for @addNewCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Add new card'**
+  String get addNewCard;
+
+  /// No description provided for @showCardFromBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Show {bank} card'**
+  String showCardFromBank(String bank);
+
+  /// No description provided for @flipCardToBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Show card back and CVV'**
+  String get flipCardToBack;
+
+  /// No description provided for @flipCardToFront.
+  ///
+  /// In en, this message translates to:
+  /// **'Show card front'**
+  String get flipCardToFront;
+
+  /// No description provided for @cardCvv.
+  ///
+  /// In en, this message translates to:
+  /// **'CVV'**
+  String get cardCvv;
+
+  /// No description provided for @cardPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Card {index} of {total}'**
+  String cardPosition(int index, int total);
+
+  /// No description provided for @deckHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to flip, swipe to switch'**
+  String get deckHint;
+
+  /// No description provided for @cardFrozen.
+  ///
+  /// In en, this message translates to:
+  /// **'Frozen'**
+  String get cardFrozen;
+
+  /// No description provided for @cardActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get cardActive;
+
+  /// No description provided for @monthlyLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly limit'**
+  String get monthlyLimit;
+
+  /// No description provided for @limitOf.
+  ///
+  /// In en, this message translates to:
+  /// **'of {amount}'**
+  String limitOf(String amount);
+
+  /// No description provided for @limitUsedPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% used'**
+  String limitUsedPercent(int percent);
+
+  /// No description provided for @limitLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left'**
+  String limitLeft(String amount);
+
+  /// No description provided for @limitAlmostReached.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re close to this card\'s monthly limit.'**
+  String get limitAlmostReached;
+
+  /// No description provided for @cardControls.
+  ///
+  /// In en, this message translates to:
+  /// **'Card controls'**
+  String get cardControls;
+
+  /// No description provided for @freezeCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Freeze card'**
+  String get freezeCard;
+
+  /// No description provided for @freezeCardHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Block all payments until you unfreeze it'**
+  String get freezeCardHint;
+
+  /// No description provided for @onlinePayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Online payments'**
+  String get onlinePayments;
+
+  /// No description provided for @onlinePaymentsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Websites and in-app purchases'**
+  String get onlinePaymentsHint;
+
+  /// No description provided for @contactlessPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Contactless'**
+  String get contactlessPayments;
+
+  /// No description provided for @contactlessHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to pay in shops'**
+  String get contactlessHint;
+
+  /// No description provided for @controlsSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t update the card. Try again.'**
+  String get controlsSaveFailed;
+
+  /// No description provided for @noCardsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No cards yet'**
+  String get noCardsTitle;
+
+  /// No description provided for @noCardsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a debit or credit card to start paying.'**
+  String get noCardsMessage;
 }
 
 class _AppLocalizationsDelegate

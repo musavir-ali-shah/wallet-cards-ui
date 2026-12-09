@@ -4,8 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:wallet_cards_ui/core/router/app_routes.dart';
 import 'package:wallet_cards_ui/core/theme/app_spacing.dart';
 import 'package:wallet_cards_ui/core/theme/wallet_colors.dart';
+import 'package:wallet_cards_ui/core/widgets/demo_action.dart';
 import 'package:wallet_cards_ui/core/widgets/section_surface.dart';
-import 'package:wallet_cards_ui/features/home/presentation/demo_action.dart';
 import 'package:wallet_cards_ui/l10n/generated/app_localizations.dart';
 
 /// Send / Request / Payment / More row.

@@ -181,4 +181,105 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loading => 'Loading';
+
+  @override
+  String get myCardsTitle => 'My cards';
+
+  @override
+  String cardCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cards',
+      one: '1 card',
+      zero: 'No cards',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get manageCards => 'Manage cards';
+
+  @override
+  String get addNewCard => 'Add new card';
+
+  @override
+  String showCardFromBank(String bank) {
+    return 'Show $bank card';
+  }
+
+  @override
+  String get flipCardToBack => 'Show card back and CVV';
+
+  @override
+  String get flipCardToFront => 'Show card front';
+
+  @override
+  String get cardCvv => 'CVV';
+
+  @override
+  String cardPosition(int index, int total) {
+    return 'Card $index of $total';
+  }
+
+  @override
+  String get deckHint => 'Tap to flip, swipe to switch';
+
+  @override
+  String get cardFrozen => 'Frozen';
+
+  @override
+  String get cardActive => 'Active';
+
+  @override
+  String get monthlyLimit => 'Monthly limit';
+
+  @override
+  String limitOf(String amount) {
+    return 'of $amount';
+  }
+
+  @override
+  String limitUsedPercent(int percent) {
+    return '$percent% used';
+  }
+
+  @override
+  String limitLeft(String amount) {
+    return '$amount left';
+  }
+
+  @override
+  String get limitAlmostReached =>
+      'You\'re close to this card\'s monthly limit.';
+
+  @override
+  String get cardControls => 'Card controls';
+
+  @override
+  String get freezeCard => 'Freeze card';
+
+  @override
+  String get freezeCardHint => 'Block all payments until you unfreeze it';
+
+  @override
+  String get onlinePayments => 'Online payments';
+
+  @override
+  String get onlinePaymentsHint => 'Websites and in-app purchases';
+
+  @override
+  String get contactlessPayments => 'Contactless';
+
+  @override
+  String get contactlessHint => 'Tap to pay in shops';
+
+  @override
+  String get controlsSaveFailed => 'Couldn\'t update the card. Try again.';
+
+  @override
+  String get noCardsTitle => 'No cards yet';
+
+  @override
+  String get noCardsMessage => 'Add a debit or credit card to start paying.';
 }

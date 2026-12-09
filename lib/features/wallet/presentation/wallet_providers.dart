@@ -5,6 +5,7 @@ import 'package:wallet_cards_ui/features/wallet/domain/payment_card.dart';
 import 'package:wallet_cards_ui/features/wallet/domain/user_profile.dart';
 import 'package:wallet_cards_ui/features/wallet/domain/wallet_repository.dart';
 import 'package:wallet_cards_ui/features/wallet/domain/wallet_transaction.dart';
+import 'package:wallet_cards_ui/features/wallet/presentation/cards_controller.dart';
 
 /// Swap this override in tests (or for a real API) without touching the UI.
 final walletRepositoryProvider = Provider<WalletRepository>(
@@ -17,8 +18,10 @@ final profileProvider = FutureProvider<UserProfile>(
   (ref) => ref.watch(walletRepositoryProvider).fetchProfile(),
 );
 
-final cardsProvider = FutureProvider<List<PaymentCard>>(
-  (ref) => ref.watch(walletRepositoryProvider).fetchCards(),
+/// A notifier rather than a FutureProvider because the Cards screen also
+/// changes the cards (freeze, online payments, contactless).
+final cardsProvider = AsyncNotifierProvider<CardsController, List<PaymentCard>>(
+  CardsController.new,
 );
 
 final contactsProvider = FutureProvider<List<Contact>>(

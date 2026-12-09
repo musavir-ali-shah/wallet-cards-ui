@@ -70,5 +70,53 @@
   },
   "upcomingMessage": "This screen is built in the next step.",
   "back": "Back",
-  "loading": "Loading"
+  "loading": "Loading",
+  "myCardsTitle": "My cards",
+  "cardCount": "{count, plural, =0{No cards} =1{1 card} other{{count} cards}}",
+  "@cardCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "manageCards": "Manage cards",
+  "addNewCard": "Add new card",
+  "showCardFromBank": "Show {bank} card",
+  "@showCardFromBank": {
+    "placeholders": { "bank": { "type": "String" } }
+  },
+  "flipCardToBack": "Show card back and CVV",
+  "flipCardToFront": "Show card front",
+  "cardCvv": "CVV",
+  "cardPosition": "Card {index} of {total}",
+  "@cardPosition": {
+    "placeholders": {
+      "index": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "deckHint": "Tap to flip, swipe to switch",
+  "cardFrozen": "Frozen",
+  "cardActive": "Active",
+  "monthlyLimit": "Monthly limit",
+  "limitOf": "of {amount}",
+  "@limitOf": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+  "limitUsedPercent": "{percent}% used",
+  "@limitUsedPercent": {
+    "placeholders": { "percent": { "type": "int" } }
+  },
+  "limitLeft": "{amount} left",
+  "@limitLeft": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+  "limitAlmostReached": "You're close to this card's monthly limit.",
+  "cardControls": "Card controls",
+  "freezeCard": "Freeze card",
+  "freezeCardHint": "Block all payments until you unfreeze it",
+  "onlinePayments": "Online payments",
+  "onlinePaymentsHint": "Websites and in-app purchases",
+  "contactlessPayments": "Contactless",
+  "contactlessHint": "Tap to pay in shops",
+  "controlsSaveFailed": "Couldn't update the card. Try again.",
+  "noCardsTitle": "No cards yet",
+  "noCardsMessage": "Add a debit or credit card to start paying."
 }

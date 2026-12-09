@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:wallet_cards_ui/core/router/app_routes.dart';
+import 'package:wallet_cards_ui/features/cards/presentation/cards_screen.dart';
 import 'package:wallet_cards_ui/features/home/presentation/home_screen.dart';
 import 'package:wallet_cards_ui/features/shell/presentation/app_shell.dart';
 import 'package:wallet_cards_ui/features/shell/presentation/upcoming_screen.dart';
@@ -25,8 +26,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.cards,
-                builder: (context, state) =>
-                    UpcomingScreen(screenName: (l) => l.navCards),
+                builder: (context, state) => const CardsScreen(),
               ),
             ],
           ),

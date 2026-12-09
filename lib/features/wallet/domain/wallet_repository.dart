@@ -1,3 +1,4 @@
+import 'package:wallet_cards_ui/features/wallet/domain/card_controls.dart';
 import 'package:wallet_cards_ui/features/wallet/domain/contact.dart';
 import 'package:wallet_cards_ui/features/wallet/domain/payment_card.dart';
 import 'package:wallet_cards_ui/features/wallet/domain/user_profile.dart';
@@ -9,6 +10,9 @@ abstract interface class WalletRepository {
   Future<UserProfile> fetchProfile();
 
   Future<List<PaymentCard>> fetchCards();
+
+  /// Saves new controls for one card and returns the updated card.
+  Future<PaymentCard> updateCardControls(String cardId, CardControls controls);
 
   Future<List<Contact>> fetchContacts();
 

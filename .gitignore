@@ -46,3 +46,12 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Secrets: never commit signing keys or credentials
+*.jks
+*.keystore
+key.properties
+.env
+*.env
+android/app/upload-keystore*
+**/service-account*.json

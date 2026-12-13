@@ -103,8 +103,7 @@ The full design spec is in [docs/DESIGN.md](docs/DESIGN.md).
 
 ## What I learned
 
-Notes for each feature, with the reasoning behind the choices, are in
-[docs/LEARNING.md](docs/LEARNING.md). Highlights:
+Highlights:
 
 - Why money is stored as an `int` of minor units instead of a `double`.
 - Optimistic updates with a safe rollback, and the race condition they can

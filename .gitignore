@@ -55,3 +55,6 @@ key.properties
 *.env
 android/app/upload-keystore*
 **/service-account*.json
+
+# Personal study notes, kept local only
+docs/LEARNING.md

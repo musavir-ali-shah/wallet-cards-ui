@@ -41,4 +41,31 @@ void main() {
       );
     });
   });
+
+  group('Money.tryParse', () {
+    test('reads whole and decimal amounts exactly', () {
+      expect(
+        Money.tryParse('1,250', Currency.pkr),
+        const Money(125000, Currency.pkr),
+      );
+      expect(
+        Money.tryParse('0.29', Currency.usd),
+        const Money(29, Currency.usd),
+      );
+      expect(
+        Money.tryParse('12.5', Currency.aed),
+        const Money(1250, Currency.aed),
+      );
+      expect(
+        Money.tryParse('7.', Currency.usd),
+        const Money(700, Currency.usd),
+      );
+    });
+
+    test('rejects empty, negative and over-precise input', () {
+      for (final input in ['', '-5', '1.234', 'abc', '.5', '1.2.3']) {
+        expect(Money.tryParse(input, Currency.usd), isNull, reason: input);
+      }
+    });
+  });
 }

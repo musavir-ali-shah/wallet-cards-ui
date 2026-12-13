@@ -45,6 +45,23 @@ class Money implements Comparable<Money> {
   factory Money.major(num amount, Currency currency) =>
       Money((amount * currency.minorUnitsPerMajor).round(), currency);
 
+  /// Reads what the user typed ("1,250.5") without going through a double,
+  /// so "0.29" is exactly 29 minor units. Returns null for anything that is
+  /// not a plain amount with at most two decimals.
+  static Money? tryParse(String input, Currency currency) {
+    final text = input.replaceAll(',', '').trim();
+    final match = _amountPattern.firstMatch(text);
+    if (match == null) return null;
+    final whole = int.parse(match.group(1)!);
+    final fraction = (match.group(2) ?? '').padRight(2, '0');
+    return Money(
+      whole * currency.minorUnitsPerMajor + int.parse(fraction),
+      currency,
+    );
+  }
+
+  static final _amountPattern = RegExp(r'^(\d{1,12})(?:\.(\d{0,2}))?$');
+
   final int minorUnits;
   final Currency currency;
 

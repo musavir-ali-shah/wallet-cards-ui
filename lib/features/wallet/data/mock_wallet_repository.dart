@@ -2,6 +2,7 @@ import 'package:wallet_cards_ui/core/money/money.dart';
 import 'package:wallet_cards_ui/features/wallet/domain/card_controls.dart';
 import 'package:wallet_cards_ui/features/wallet/domain/contact.dart';
 import 'package:wallet_cards_ui/features/wallet/domain/payment_card.dart';
+import 'package:wallet_cards_ui/features/wallet/domain/transfer.dart';
 import 'package:wallet_cards_ui/features/wallet/domain/user_profile.dart';
 import 'package:wallet_cards_ui/features/wallet/domain/wallet_repository.dart';
 import 'package:wallet_cards_ui/features/wallet/domain/wallet_transaction.dart';
@@ -98,6 +99,9 @@ class MockWalletRepository implements WalletRepository {
       accountNumber: '4111 2020 3030 4545',
     ),
   ];
+
+  /// Transfers made during this app run, newest last.
+  final List<WalletTransaction> _sentTransfers = [];
 
   List<WalletTransaction> _transactions() {
     final now = _clock();
@@ -209,7 +213,69 @@ class MockWalletRepository implements WalletRepository {
     int limit = 6,
   }) async {
     await Future<void>.delayed(latency);
-    final sorted = _transactions()..sort((a, b) => b.date.compareTo(a.date));
+    final sorted = [..._transactions(), ..._sentTransfers]
+      ..sort((a, b) => b.date.compareTo(a.date));
     return List.unmodifiable(sorted.take(limit));
+  }
+
+  @override
+  Future<TransferReceipt> sendMoney({
+    required String cardId,
+    required Contact recipient,
+    required Money amount,
+    String note = '',
+  }) async {
+    await Future<void>.delayed(latency);
+    final index = _cards.indexWhere((card) => card.id == cardId);
+    if (index == -1) {
+      throw ArgumentError.value(cardId, 'cardId', 'No card with this id');
+    }
+    final card = _cards[index];
+    // The same checks a real backend would make; the UI checks first, but
+    // the server must never trust the client.
+    if (amount.minorUnits <= 0 || amount.currency != card.balance.currency) {
+      throw const TransferException(TransferFailure.invalidAmount);
+    }
+    if (card.controls.frozen) {
+      throw const TransferException(TransferFailure.cardFrozen);
+    }
+    if (amount.compareTo(card.balance) > 0) {
+      throw const TransferException(TransferFailure.insufficientFunds);
+    }
+
+    final now = _clock();
+    final updated = card.copyWith(
+      balance: card.balance - amount,
+      spentThisMonth: card.spentThisMonth + amount,
+    );
+    _cards[index] = updated;
+
+    final transactionId = _nextTransactionId(now);
+    _sentTransfers.add(
+      WalletTransaction(
+        id: transactionId,
+        kind: TransactionKind.transferOut,
+        counterparty: recipient.name,
+        category: SpendingCategory.transfer,
+        amount: -amount,
+        date: now,
+      ),
+    );
+    return TransferReceipt(
+      transactionId: transactionId,
+      cardId: cardId,
+      recipient: recipient,
+      amount: amount,
+      newBalance: updated.balance,
+      date: now,
+      note: note.trim(),
+    );
+  }
+
+  /// "TX-" plus 8 characters, unique within one app run.
+  String _nextTransactionId(DateTime now) {
+    final seed = now.millisecondsSinceEpoch + _sentTransfers.length;
+    final code = seed.toRadixString(36).toUpperCase().padLeft(8, '0');
+    return 'TX-${code.substring(code.length - 8)}';
   }
 }

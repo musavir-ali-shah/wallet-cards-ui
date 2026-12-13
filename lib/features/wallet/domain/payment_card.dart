@@ -55,7 +55,11 @@ class PaymentCard {
     return remaining.isNegative ? Money(0, monthlyLimit.currency) : remaining;
   }
 
-  PaymentCard copyWith({CardControls? controls}) {
+  PaymentCard copyWith({
+    Money? balance,
+    Money? spentThisMonth,
+    CardControls? controls,
+  }) {
     return PaymentCard(
       id: id,
       bankName: bankName,
@@ -64,10 +68,10 @@ class PaymentCard {
       holderName: holderName,
       expiry: expiry,
       cvv: cvv,
-      balance: balance,
+      balance: balance ?? this.balance,
       skin: skin,
       monthlyLimit: monthlyLimit,
-      spentThisMonth: spentThisMonth,
+      spentThisMonth: spentThisMonth ?? this.spentThisMonth,
       controls: controls ?? this.controls,
     );
   }

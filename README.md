@@ -4,7 +4,7 @@ A dark fintech wallet in Flutter: multi-currency cards (PKR, AED, USD), a
 stacked card deck with a 3D flip, card controls and quick transfers. It runs
 on phones, tablets and the web, in English and Arabic.
 
-> Work in progress. Home and My Cards are finished; Statistics, Send money
+> Work in progress. Home, My Cards and Send money are finished; Statistics
 > and Exchange are being built next.
 
 ## Screenshots
@@ -24,6 +24,9 @@ Screenshots will be added to `docs/screenshots/`.
 - **Card controls:** freeze card, online payments and contactless switches
   with optimistic updates and rollback if saving fails.
 - **Monthly limit:** spending bar that turns red near the limit.
+- **Send money:** choose a card, pick a recipient, enter an amount (quick
+  chips, live balance check), confirm in a sheet, then an animated receipt.
+  Quick send avatars open the flow with the person already chosen.
 - **Adaptive layout:** floating pill nav on phones, navigation rail on
   tablets, sidebar on desktop; two-column layouts on wide screens.
 - **Light and dark mode**, **English and Arabic** with full right-to-left
@@ -59,6 +62,7 @@ lib/
 ├── features/
 │   ├── home/          home screen and its sections
 │   ├── cards/         card deck, flip card, limit and controls sections
+│   ├── send/          send money flow: draft controller, steps, receipt
 │   ├── wallet/        domain models, repository interface, mock data, providers
 │   ├── settings/      theme and language, saved with shared_preferences
 │   └── shell/         adaptive navigation (pill nav, rail, sidebar)

@@ -282,4 +282,125 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noCardsMessage => 'Add a debit or credit card to start paying.';
+
+  @override
+  String get chooseWallet => 'Choose wallet';
+
+  @override
+  String get continueAction => 'Continue';
+
+  @override
+  String cardBalance(String amount) {
+    return 'Balance: $amount';
+  }
+
+  @override
+  String get sendTo => 'Send to';
+
+  @override
+  String get sendFrom => 'From';
+
+  @override
+  String get change => 'Change';
+
+  @override
+  String get chooseRecipient => 'Choose recipient';
+
+  @override
+  String get chooseRecipientHint => 'Pick who gets the money';
+
+  @override
+  String get noContactsTitle => 'No contacts yet';
+
+  @override
+  String get noContactsMessage => 'People you send money to will show up here.';
+
+  @override
+  String get sendingAmount => 'Sending amount';
+
+  @override
+  String amountFieldLabel(String currency) {
+    return 'Amount in $currency';
+  }
+
+  @override
+  String get amountExceedsBalance => 'That\'s more than this card\'s balance.';
+
+  @override
+  String get amountCardFrozen =>
+      'This card is frozen. Unfreeze it or choose another card.';
+
+  @override
+  String get addNote => 'Add note (optional)';
+
+  @override
+  String get noteHint => 'What\'s this for?';
+
+  @override
+  String get reviewTransfer => 'Review transfer';
+
+  @override
+  String get confirmTransfer => 'Confirm transfer';
+
+  @override
+  String get noteLabel => 'Note';
+
+  @override
+  String sendAmountAction(String amount) {
+    return 'Send $amount';
+  }
+
+  @override
+  String get sendingInProgress => 'Sending';
+
+  @override
+  String get sendFailedGeneric =>
+      'Couldn\'t send the money. Nothing was taken from your card. Try again.';
+
+  @override
+  String get sendFailedInsufficient =>
+      'This card doesn\'t have enough balance any more.';
+
+  @override
+  String get sendFailedFrozen =>
+      'This card was frozen, so the transfer was stopped.';
+
+  @override
+  String get sendFailedInvalid =>
+      'This amount can\'t be sent. Check it and try again.';
+
+  @override
+  String get paymentSentTitle => 'Payment sent';
+
+  @override
+  String paymentSentMessage(String amount, String name) {
+    return '$amount is on its way to $name.';
+  }
+
+  @override
+  String get transactionOverview => 'Transaction overview';
+
+  @override
+  String get amountLabel => 'Amount';
+
+  @override
+  String get newBalance => 'New balance';
+
+  @override
+  String get recipientLabel => 'Recipient';
+
+  @override
+  String get transactionId => 'Transaction ID';
+
+  @override
+  String get dateAndTime => 'Date & time';
+
+  @override
+  String get shareReceipt => 'Share';
+
+  @override
+  String get downloadPdf => 'Download PDF';
+
+  @override
+  String get backToHome => 'Back to Home';
 }

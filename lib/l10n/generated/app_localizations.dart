@@ -577,6 +577,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add a debit or credit card to start paying.'**
   String get noCardsMessage;
+
+  /// No description provided for @chooseWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose wallet'**
+  String get chooseWallet;
+
+  /// No description provided for @continueAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueAction;
+
+  /// No description provided for @cardBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance: {amount}'**
+  String cardBalance(String amount);
+
+  /// No description provided for @sendTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to'**
+  String get sendTo;
+
+  /// No description provided for @sendFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get sendFrom;
+
+  /// No description provided for @change.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get change;
+
+  /// No description provided for @chooseRecipient.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose recipient'**
+  String get chooseRecipient;
+
+  /// No description provided for @chooseRecipientHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick who gets the money'**
+  String get chooseRecipientHint;
+
+  /// No description provided for @noContactsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No contacts yet'**
+  String get noContactsTitle;
+
+  /// No description provided for @noContactsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'People you send money to will show up here.'**
+  String get noContactsMessage;
+
+  /// No description provided for @sendingAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending amount'**
+  String get sendingAmount;
+
+  /// No description provided for @amountFieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount in {currency}'**
+  String amountFieldLabel(String currency);
+
+  /// No description provided for @amountExceedsBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s more than this card\'s balance.'**
+  String get amountExceedsBalance;
+
+  /// No description provided for @amountCardFrozen.
+  ///
+  /// In en, this message translates to:
+  /// **'This card is frozen. Unfreeze it or choose another card.'**
+  String get amountCardFrozen;
+
+  /// No description provided for @addNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Add note (optional)'**
+  String get addNote;
+
+  /// No description provided for @noteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s this for?'**
+  String get noteHint;
+
+  /// No description provided for @reviewTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Review transfer'**
+  String get reviewTransfer;
+
+  /// No description provided for @confirmTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm transfer'**
+  String get confirmTransfer;
+
+  /// No description provided for @noteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get noteLabel;
+
+  /// No description provided for @sendAmountAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Send {amount}'**
+  String sendAmountAction(String amount);
+
+  /// No description provided for @sendingInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending'**
+  String get sendingInProgress;
+
+  /// No description provided for @sendFailedGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send the money. Nothing was taken from your card. Try again.'**
+  String get sendFailedGeneric;
+
+  /// No description provided for @sendFailedInsufficient.
+  ///
+  /// In en, this message translates to:
+  /// **'This card doesn\'t have enough balance any more.'**
+  String get sendFailedInsufficient;
+
+  /// No description provided for @sendFailedFrozen.
+  ///
+  /// In en, this message translates to:
+  /// **'This card was frozen, so the transfer was stopped.'**
+  String get sendFailedFrozen;
+
+  /// No description provided for @sendFailedInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This amount can\'t be sent. Check it and try again.'**
+  String get sendFailedInvalid;
+
+  /// No description provided for @paymentSentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment sent'**
+  String get paymentSentTitle;
+
+  /// No description provided for @paymentSentMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} is on its way to {name}.'**
+  String paymentSentMessage(String amount, String name);
+
+  /// No description provided for @transactionOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction overview'**
+  String get transactionOverview;
+
+  /// No description provided for @amountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get amountLabel;
+
+  /// No description provided for @newBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'New balance'**
+  String get newBalance;
+
+  /// No description provided for @recipientLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipient'**
+  String get recipientLabel;
+
+  /// No description provided for @transactionId.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction ID'**
+  String get transactionId;
+
+  /// No description provided for @dateAndTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Date & time'**
+  String get dateAndTime;
+
+  /// No description provided for @shareReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get shareReceipt;
+
+  /// No description provided for @downloadPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Download PDF'**
+  String get downloadPdf;
+
+  /// No description provided for @backToHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Home'**
+  String get backToHome;
 }
 
 class _AppLocalizationsDelegate

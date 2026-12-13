@@ -74,7 +74,7 @@ class _ContactStrip extends StatelessWidget {
           for (final contact in contacts)
             _Bubble(
               label: contact.firstName,
-              onTap: () => context.push(AppRoutes.send),
+              onTap: () => context.push(AppRoutes.sendTo(contact.id)),
               avatar: InitialsAvatar(name: contact.name, diameter: _avatarSize),
             ),
         ],

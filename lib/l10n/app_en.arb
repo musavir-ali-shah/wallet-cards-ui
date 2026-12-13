@@ -118,5 +118,56 @@
   "contactlessHint": "Tap to pay in shops",
   "controlsSaveFailed": "Couldn't update the card. Try again.",
   "noCardsTitle": "No cards yet",
-  "noCardsMessage": "Add a debit or credit card to start paying."
+  "noCardsMessage": "Add a debit or credit card to start paying.",
+  "chooseWallet": "Choose wallet",
+  "continueAction": "Continue",
+  "cardBalance": "Balance: {amount}",
+  "@cardBalance": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+  "sendTo": "Send to",
+  "sendFrom": "From",
+  "change": "Change",
+  "chooseRecipient": "Choose recipient",
+  "chooseRecipientHint": "Pick who gets the money",
+  "noContactsTitle": "No contacts yet",
+  "noContactsMessage": "People you send money to will show up here.",
+  "sendingAmount": "Sending amount",
+  "amountFieldLabel": "Amount in {currency}",
+  "@amountFieldLabel": {
+    "placeholders": { "currency": { "type": "String" } }
+  },
+  "amountExceedsBalance": "That's more than this card's balance.",
+  "amountCardFrozen": "This card is frozen. Unfreeze it or choose another card.",
+  "addNote": "Add note (optional)",
+  "noteHint": "What's this for?",
+  "reviewTransfer": "Review transfer",
+  "confirmTransfer": "Confirm transfer",
+  "noteLabel": "Note",
+  "sendAmountAction": "Send {amount}",
+  "@sendAmountAction": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+  "sendingInProgress": "Sending",
+  "sendFailedGeneric": "Couldn't send the money. Nothing was taken from your card. Try again.",
+  "sendFailedInsufficient": "This card doesn't have enough balance any more.",
+  "sendFailedFrozen": "This card was frozen, so the transfer was stopped.",
+  "sendFailedInvalid": "This amount can't be sent. Check it and try again.",
+  "paymentSentTitle": "Payment sent",
+  "paymentSentMessage": "{amount} is on its way to {name}.",
+  "@paymentSentMessage": {
+    "placeholders": {
+      "amount": { "type": "String" },
+      "name": { "type": "String" }
+    }
+  },
+  "transactionOverview": "Transaction overview",
+  "amountLabel": "Amount",
+  "newBalance": "New balance",
+  "recipientLabel": "Recipient",
+  "transactionId": "Transaction ID",
+  "dateAndTime": "Date & time",
+  "shareReceipt": "Share",
+  "downloadPdf": "Download PDF",
+  "backToHome": "Back to Home"
 }

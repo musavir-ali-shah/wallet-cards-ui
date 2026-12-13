@@ -284,4 +284,123 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noCardsMessage => 'أضف بطاقة خصم أو ائتمان لتبدأ الدفع.';
+
+  @override
+  String get chooseWallet => 'اختر المحفظة';
+
+  @override
+  String get continueAction => 'متابعة';
+
+  @override
+  String cardBalance(String amount) {
+    return 'الرصيد: $amount';
+  }
+
+  @override
+  String get sendTo => 'إرسال إلى';
+
+  @override
+  String get sendFrom => 'من';
+
+  @override
+  String get change => 'تغيير';
+
+  @override
+  String get chooseRecipient => 'اختر المستلم';
+
+  @override
+  String get chooseRecipientHint => 'حدّد من سيستلم المبلغ';
+
+  @override
+  String get noContactsTitle => 'لا توجد جهات اتصال بعد';
+
+  @override
+  String get noContactsMessage => 'سيظهر هنا الأشخاص الذين ترسل إليهم الأموال.';
+
+  @override
+  String get sendingAmount => 'المبلغ المُرسل';
+
+  @override
+  String amountFieldLabel(String currency) {
+    return 'المبلغ بعملة $currency';
+  }
+
+  @override
+  String get amountExceedsBalance => 'هذا المبلغ أكبر من رصيد البطاقة.';
+
+  @override
+  String get amountCardFrozen =>
+      'هذه البطاقة مجمّدة. ألغِ التجميد أو اختر بطاقة أخرى.';
+
+  @override
+  String get addNote => 'إضافة ملاحظة (اختياري)';
+
+  @override
+  String get noteHint => 'ما الغرض من التحويل؟';
+
+  @override
+  String get reviewTransfer => 'مراجعة التحويل';
+
+  @override
+  String get confirmTransfer => 'تأكيد التحويل';
+
+  @override
+  String get noteLabel => 'ملاحظة';
+
+  @override
+  String sendAmountAction(String amount) {
+    return 'إرسال $amount';
+  }
+
+  @override
+  String get sendingInProgress => 'جارٍ الإرسال';
+
+  @override
+  String get sendFailedGeneric =>
+      'تعذّر إرسال المبلغ. لم يُخصم شيء من بطاقتك. حاول مرة أخرى.';
+
+  @override
+  String get sendFailedInsufficient => 'لم يعد رصيد هذه البطاقة كافيًا.';
+
+  @override
+  String get sendFailedFrozen => 'تم تجميد هذه البطاقة، لذلك أُوقف التحويل.';
+
+  @override
+  String get sendFailedInvalid =>
+      'لا يمكن إرسال هذا المبلغ. تحقّق منه وحاول مرة أخرى.';
+
+  @override
+  String get paymentSentTitle => 'تم الإرسال';
+
+  @override
+  String paymentSentMessage(String amount, String name) {
+    return '$amount في طريقه إلى $name.';
+  }
+
+  @override
+  String get transactionOverview => 'تفاصيل العملية';
+
+  @override
+  String get amountLabel => 'المبلغ';
+
+  @override
+  String get newBalance => 'الرصيد الجديد';
+
+  @override
+  String get recipientLabel => 'المستلم';
+
+  @override
+  String get transactionId => 'رقم العملية';
+
+  @override
+  String get dateAndTime => 'التاريخ والوقت';
+
+  @override
+  String get shareReceipt => 'مشاركة';
+
+  @override
+  String get downloadPdf => 'تنزيل PDF';
+
+  @override
+  String get backToHome => 'العودة للرئيسية';
 }
